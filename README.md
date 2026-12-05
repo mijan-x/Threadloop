@@ -4,7 +4,7 @@
 
 Aethermind 2026 (BRAC University Computer Club) · Track: **Industry and Enterprise Automation** · Main UN SDG target: **12.5** (secondary: 9.4)
 
-Team **JU_Segfault** · Md Mijanur Rahman (Lead) · [Member 2] · [Member 3] · [Member 4]
+Team **JU_Segfault** · Md. Mijanur Rahman (Team Leader) · Antu Dev Nath · Aindrela Rani Kar · Provat Das
 
 - Live prototype: https://threadloop-ten.vercel.app
 - Pitch deck (PDF): [Google Drive link]

@@ -169,7 +169,7 @@ The voice in the video is the team's own. No external AI API is called by the pr
 |---|---|---|
 | Md. Mijanur Rahman | Team Leader | [@mijan-x](https://github.com/mijan-x) |
 | Antu Dev Nath | Team member | [@Maverick-145](https://github.com/Maverick-145) |
-| Aindrela Rani Kar | Team member | to be added |
+| Aindrela Rani Kar | Team member | [@aindrela](https://github.com/aindrela) |
 | Provat Das | Team member | [@Provat84](https://github.com/Provat84) |
 
 During the build phase (Dec 11–20) every member who writes code commits from their own GitHub account, as the rulebook requires.

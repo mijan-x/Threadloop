@@ -6,7 +6,7 @@ Aethermind 2026 (BRAC University Computer Club) · Track: **Industry and Enterpr
 
 Team **JU_Segfault** · Md Mijanur Rahman (Lead) · [Member 2] · [Member 3] · [Member 4]
 
-- Live prototype: [Vercel link]
+- Live prototype: https://threadloop-ten.vercel.app
 - Pitch deck (PDF): [Google Drive link]
 - Video pitch: [YouTube link]
 

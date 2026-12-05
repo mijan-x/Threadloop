@@ -10,7 +10,7 @@
 |---|---|
 | Live frontend prototype | https://threadloop-ten.vercel.app |
 | Pitch deck (PDF, 7 slides) | https://drive.google.com/file/d/14keczY82pine4ybDXY4PWCwBs1GCyIa2/view?usp=sharing · copy in [`docs/ThreadLoop_Pitch_Deck.pdf`](docs/ThreadLoop_Pitch_Deck.pdf) |
-| 3-minute video pitch | https://youtu.be/hgA9tSLKfhU |
+| 3-minute video pitch | https://youtu.be/FEb4JgOZjMM |
 | Source code (this repo, MIT) | https://github.com/mijan-x/threadloop |
 
 > **Round 1 status:** this repository holds only a **static frontend mockup and documentation**, as the rulebook requires until 11 Dec 2026, 12:00 PM. No backend, database or AI code is included yet. **All numbers in the prototype are simulated demo data** and are labelled as such on every screen.

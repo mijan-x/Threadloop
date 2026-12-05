@@ -8,7 +8,7 @@ Team **JU_Segfault** · Md. Mijanur Rahman (Team Leader) · Antu Dev Nath · Ain
 
 - Live prototype: https://threadloop-ten.vercel.app
 - Pitch deck (PDF): https://drive.google.com/file/d/14keczY82pine4ybDXY4PWCwBs1GCyIa2/view?usp=sharing
-- Video pitch: [YouTube link]
+- Video pitch: https://youtu.be/hgA9tSLKfhU
 
 > **Round 1 status:** this repository holds only a **static frontend mockup and documentation**, as the rulebook requires until 11 Dec 2026, 12:00 PM. **All numbers in the prototype are simulated demo data** and are labelled as such.
 
@@ -75,6 +75,18 @@ Small defects and hard cases (e.g. broken yarn), lighting and colour changes, an
 | Google Fonts (Space Grotesk, Inter, Hind Siliguri) | Typefaces loaded in the prototype |
 
 No external AI API is called by the prototype. The fabric images in the prototype are hand-coded SVG illustrations, not photos.
+
+## Team & contributors
+
+| Member | Role | GitHub |
+|---|---|---|
+| Md. Mijanur Rahman | Team Leader | [@mijan-x](https://github.com/mijan-x) |
+| Antu Dev Nath | Team member | — |
+| Aindrela Rani Kar | Team member | — |
+| Provat Das | Team member | [@Provat84](https://github.com/Provat84) |
+| — | Collaborator | [@Maverick-145](https://github.com/Maverick-145) |
+
+During the build phase (Dec 11–20) every member who writes code commits from their own GitHub account, as the rulebook requires.
 
 ## License
 

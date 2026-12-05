@@ -45,32 +45,34 @@ Three failures feed each other in small and mid-sized factories:
 
 ThreadLoop **assists** inspectors; it does not replace them.
 
-## Prototype screens
+## Prototype
+
+The site has a **landing page** (`index.html`) and the **app** (`app.html`), which works on desktop and phone (sidebar on desktop, bottom tab bar on phone) and switches fully between **English and Bangla**.
 
 | Screen | User | What it shows |
 |---|---|---|
-| 1 · Scan | Operator / QC | Defect class, confidence, location box, "Review required" flag, line / machine / shift / lot fields |
-| 2 · Defect log | Supervisor | Weekly KPIs, line × shift heatmap, hotspot insight, recent defects |
-| 3 · Waste & cost | Owner | Monthly loss in ৳, loss by line, the cost rules |
-| 4 · Jhut grading | Waste manager | Grade and route each lot, live "waste recovered" %, graded vs unsorted value |
-| 5 · Report | Owner / buyer | Monthly quality and waste summary |
+| Scan | Operator / QC | Sample swatches or **your own uploaded photo**; defect class, confidence and location box; the result as a QC inspection tag with a **"Review required"** state below 70% confidence; line / machine / shift / lot |
+| Defect log | Supervisor | Weekly KPIs, line × shift heatmap, hotspot insight, recent defects |
+| Waste & cost | Owner | Monthly loss in ৳, loss by line, the cost rules |
+| Jhut grading | Waste manager | Grade and route each lot, live "waste recovered" %, graded vs unsorted value |
+| Report | Owner / buyer | Monthly quality and waste summary, **Save as PDF** (print-ready layout) |
 
-A partial Bangla interface is available from the toggle in the header.
+**About photo upload:** in Round 1 there is no trained model. An uploaded photo is checked **in the browser only** by a simple brightness-anomaly test that marks the most unusual patch; the photo never leaves the device. The screen says this. The trained detector arrives in the build phase.
 
 | | |
 |---|---|
-| ![Scan screen](docs/screenshots/1-scan.jpg) | ![Defect log](docs/screenshots/2-defect-log.jpg) |
-| ![Waste and cost](docs/screenshots/3-waste-cost.jpg) | ![Jhut grading](docs/screenshots/4-jhut-grading.jpg) |
-| ![Report](docs/screenshots/5-report.jpg) | |
+| ![Landing page](docs/screenshots/0-landing.jpg) | ![Scan](docs/screenshots/1-scan.jpg) |
+| ![Defect log](docs/screenshots/2-defect-log.jpg) | ![Waste and cost](docs/screenshots/3-waste-cost.jpg) |
+| ![Jhut grading](docs/screenshots/4-jhut-grading.jpg) | ![Report](docs/screenshots/5-report.jpg) |
 
 ### Run locally
 
-The prototype is a single static file with no build step.
+Plain HTML, CSS and JavaScript with no build step.
 
 ```bash
 git clone https://github.com/mijan-x/threadloop.git
 cd threadloop
-npx serve .        # or simply open index.html in a browser
+npx serve .        # or open index.html in a browser
 ```
 
 **Deploy:** import the repo in Vercel (framework preset **Other**, no build command, output directory `.`). The live site redeploys on every push to `main`.
@@ -128,10 +130,15 @@ Prices and commission are hypotheses that we will test with 3–5 factory interv
 ## Repository structure
 
 ```
-index.html                       Static 5-screen prototype (simulated data)
+index.html                       Landing page
+app.html                         The 5-screen app (simulated data)
+assets/style.css                 Design tokens, landing and app styles (incl. print layout)
+assets/app.js                    App logic: routing, scan + photo check, log, cost, jhut, report
+assets/i18n.js                   All interface text in English and Bangla
+assets/fabric.js                 Denim swatch illustrations (SVG)
 docs/ThreadLoop_Pitch_Deck.pdf   7-slide pitch deck
 docs/video-script.md             Voice-over script for the video pitch
-docs/screenshots/                Prototype screenshots
+docs/screenshots/                Screenshots
 LICENSE                          MIT
 ```
 
@@ -151,21 +158,19 @@ LICENSE                          MIT
 | Claude (Anthropic), AI assistant | Helped draft the prototype HTML/CSS/JS, this README, the pitch deck, the video script, the video edit and the YouTube thumbnail. The team reviewed and edited all output. The video and thumbnail carry a "Made with AI assistance" label. |
 | RNNoise (open source, model from `GregorR/rnnoise-models`), `noisereduce`, FFmpeg | Cleaning and levelling the team's recorded voice-over |
 | PocketSphinx (open source) | Aligning the voice-over with the video sections |
-| Google Fonts (Space Grotesk, Inter, Hind Siliguri) | Typefaces in the prototype |
+| Google Fonts (Archivo, Hind Siliguri) | Typefaces in the prototype |
 | Vercel | Hosting the static prototype |
 
-The voice in the video is the team's own. No external AI API is called by the prototype. The fabric images in the prototype are hand-coded SVG illustrations, not photos.
+The voice in the video is the team's own. No external AI API is called by the prototype. The fabric images in the prototype are hand-coded SVG illustrations, not photos. Photo upload uses a simple in-browser brightness check, not an AI model, and sends nothing anywhere.
 
 ## Team & contributors
 
 | Member | Role | GitHub |
 |---|---|---|
 | Md. Mijanur Rahman | Team Leader | [@mijan-x](https://github.com/mijan-x) |
-| Antu Dev Nath | Team member | to be added |
+| Antu Dev Nath | Team member | [@Maverick-145](https://github.com/Maverick-145) |
 | Aindrela Rani Kar | Team member | to be added |
 | Provat Das | Team member | [@Provat84](https://github.com/Provat84) |
-
-Collaborator: [@Maverick-145](https://github.com/Maverick-145)
 
 During the build phase (Dec 11–20) every member who writes code commits from their own GitHub account, as the rulebook requires.
 

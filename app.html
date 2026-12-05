@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ThreadLoop — demo factory</title>
+<meta name="description" content="ThreadLoop prototype with simulated data: scan fabric, defect log, waste and cost, jhut grading and a monthly report.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316213E'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23F4C430' stroke-width='3' stroke-dasharray='36 14' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="./"><svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9" fill="none" stroke="#F4C430" stroke-width="3.4" stroke-dasharray="40 16" stroke-linecap="round"/></svg>ThreadLoop</a>
+  <span class="sim-chip" style="background:transparent;color:#F4E3A6;border-color:#4A5A82" data-i18n="factory">Demo Knit Ltd.</span>
+  <button class="lang-btn" type="button" data-lang data-i18n="lang_btn">বাংলা</button>
+</header>
+
+<div class="app">
+  <aside class="side" aria-label="Main">
+    <a class="logo" href="./"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9" fill="none" stroke="#F4C430" stroke-width="3.4" stroke-dasharray="40 16" stroke-linecap="round"/></svg>ThreadLoop</a>
+    <div class="factory-box"><b data-i18n="factory">Demo Knit Ltd.</b><span data-i18n="factory_sub">Gazipur, 4 lines (simulated)</span></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="bottom">
+      <button class="lang-btn" type="button" data-lang data-i18n="lang_btn">বাংলা</button>
+      <a href="./" data-i18n="back_home">About ThreadLoop</a>
+      <a href="https://github.com/mijan-x/threadloop" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- SCAN -->
+    <section class="view" id="v-scan" aria-labelledby="h-scan">
+      <div class="page-head"><div><h1 id="h-scan" data-i18n="scan_h">Scan fabric</h1><p data-i18n="scan_p"></p></div><span class="sim-chip" data-i18n="sim_note"></span></div>
+      <div class="grid2">
+        <div class="panel">
+          <div class="seg" role="group" aria-label="Source">
+            <button type="button" aria-pressed="true" data-src="samples" data-i18n="tab_samples">Sample swatches</button>
+            <button type="button" aria-pressed="false" data-src="upload" data-i18n="tab_upload">Your photo</button>
+          </div>
+          <div class="viewer" id="viewer"><div class="busy" aria-live="polite">…</div></div>
+          <div id="src-samples" class="swatches"></div>
+          <div id="src-upload" hidden>
+            <label class="drop" id="drop">
+              <h3 data-i18n="up_h">Drop a fabric photo here</h3>
+              <p class="small muted" data-i18n="up_p"></p>
+              <span class="btn btn-ink btn-sm" data-i18n="up_btn">Choose a photo</span>
+              <input type="file" id="file" accept="image/jpeg,image/png,image/webp" class="sr">
+            </label>
+            <p class="err" id="uperr" role="alert" hidden data-i18n="up_bad"></p>
+            <p class="tiny" style="margin-top:10px" data-i18n="up_note"></p>
+          </div>
+        </div>
+        <div class="panel result">
+          <div class="tag-holder"><div id="tagwrap" style="position:relative"></div></div>
+          <div class="fields">
+            <label class="field"><span data-i18n="f_line">Line</span><select><option>Line 3</option><option>Line 1</option><option>Line 2</option><option>Line 4</option></select></label>
+            <label class="field"><span data-i18n="f_machine">Machine</span><select><option>M3-04</option><option>M3-07</option><option>M1-02</option></select></label>
+            <label class="field"><span data-i18n="f_shift">Shift</span><select><option>B · 13:00–21:00</option><option>A · 05:00–13:00</option><option>C · 21:00–05:00</option></select></label>
+            <label class="field"><span data-i18n="f_lot">Fabric lot</span><select><option>FL-2231 · denim 12 oz</option><option>FL-2240 · twill</option></select></label>
+          </div>
+          <div class="actions" id="actions"></div>
+          <p class="tiny" data-i18n="model_line"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOG -->
+    <section class="view" id="v-log" aria-labelledby="h-log">
+      <div class="page-head"><div><h1 id="h-log" data-i18n="log_h">Defect log</h1><p data-i18n="log_p"></p></div><span class="sim-chip" data-i18n="sim_note"></span></div>
+      <div class="kpis" id="kpi-log"></div>
+      <div class="grid2">
+        <div class="panel">
+          <h2 data-i18n="heat_h">Defects by line and shift</h2>
+          <div class="heat" id="heat"></div>
+          <div class="callout"><div><b data-i18n="ins_title">Hotspot found</b><span data-i18n="ins_log"></span></div></div>
+        </div>
+        <div class="panel">
+          <h2 data-i18n="recent_h">Recent defects</h2>
+          <div class="tablewrap"><table class="t" id="logtable"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COST -->
+    <section class="view" id="v-cost" aria-labelledby="h-cost">
+      <div class="page-head"><div><h1 id="h-cost" data-i18n="cost_h">Waste and cost</h1><p data-i18n="cost_p"></p></div><span class="sim-chip" data-i18n="sim_note"></span></div>
+      <div class="kpis" id="kpi-cost"></div>
+      <div class="grid2">
+        <div class="panel">
+          <h2 data-i18n="bars_h">Money lost to defects, by line</h2>
+          <div class="hbars" id="bars"></div>
+          <div class="callout"><div><b data-i18n="ins_cost_t">Biggest saving</b><span data-i18n="ins_cost"></span></div></div>
+        </div>
+        <div class="panel">
+          <h2 data-i18n="rules_h">How the cost is worked out</h2>
+          <dl class="rules">
+            <dt data-i18n="rule1_k"></dt><dd data-i18n="rule1_v"></dd>
+            <dt data-i18n="rule2_k"></dt><dd data-i18n="rule2_v"></dd>
+            <dt data-i18n="rule3_k"></dt><dd data-i18n="rule3_v"></dd>
+            <dt data-i18n="rule4_k"></dt><dd data-i18n="rule4_v"></dd>
+          </dl>
+          <p class="tiny" style="margin-top:16px" data-i18n="rules_note"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- JHUT -->
+    <section class="view" id="v-jhut" aria-labelledby="h-jhut">
+      <div class="page-head"><div><h1 id="h-jhut" data-i18n="jhut_h">Jhut grading</h1><p data-i18n="jhut_p"></p></div><span class="sim-chip" data-i18n="sim_note"></span></div>
+      <div class="grid2">
+        <div class="panel"><h2 data-i18n="lots_h">Today’s waste lots</h2><div id="lots"></div></div>
+        <div style="display:flex;flex-direction:column;gap:22px">
+          <div class="panel">
+            <h2 data-i18n="rec_h">Waste recovered today</h2>
+            <div class="gauge">
+              <svg width="112" height="112" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" fill="none" stroke="#E6EBF4" stroke-width="16"/><circle id="arc" cx="60" cy="60" r="48" fill="none" stroke="#25705A" stroke-width="16" transform="rotate(-90 60 60)" stroke-dasharray="0 400" style="transition:stroke-dasharray .5s"/></svg>
+              <div><div class="big" id="recpct">0%</div><div class="muted small" id="reckg"></div></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h2 data-i18n="val_h">What today’s jhut is worth</h2>
+            <div class="compare">
+              <div class="row"><span data-i18n="val_un"></span><b id="vUn"></b></div>
+              <div class="row win"><span data-i18n="val_gr"></span><b id="vGr"></b></div>
+            </div>
+            <p class="tiny" style="margin-top:14px" data-i18n="val_note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPORT -->
+    <section class="view" id="v-report" aria-labelledby="h-report">
+      <div class="page-head"><div><h1 id="h-report" data-i18n="rep_h">Monthly report</h1><p data-i18n="rep_p"></p></div>
+        <div style="text-align:right"><button class="btn btn-tag" id="pdf" type="button" data-i18n="rep_save">Save as PDF</button><p class="tiny" style="margin-top:6px" data-i18n="pdf_tip"></p></div></div>
+      <article class="doc">
+        <div class="doc-head">
+          <div><h2 data-i18n="rep_title">Demo Knit Ltd., November 2026</h2><p class="muted small" data-i18n="rep_sub"></p></div>
+          <a class="logo" href="./" style="font-size:17px"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#16213E"/><circle cx="16" cy="16" r="8" fill="none" stroke="#F4C430" stroke-width="3" stroke-dasharray="36 14" stroke-linecap="round"/></svg>ThreadLoop</a>
+        </div>
+        <div class="kpis" id="kpi-rep"></div>
+        <h3 data-i18n="rep_causes">Top causes</h3>
+        <div class="tablewrap"><table class="t" id="causes"></table></div>
+        <h3 data-i18n="rep_waste">Where the waste went</h3>
+        <div class="tablewrap"><table class="t" id="outcomes"></table></div>
+      </article>
+    </section>
+  </main>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="Main"></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/fabric.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
